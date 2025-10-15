@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>은영이의 장신대 면접 플래시카드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2Fdata12%2F2005%2F10%2F13%2F46%2F%25BB%25E7%25C1%25F8006_1-ace17175.jpg&type=sc960_832');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .timer {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .timer-controls {
+            margin-top: 10px;
+        }
+
+        .timer-controls button {
+            background: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: transform 0.2s;
+        }
+
+        .timer-controls button:hover {
+            transform: scale(1.05);
+        }
+
+        .flashcard-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-bottom: 20px;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-number {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .bookmark-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .bookmark-btn.active {
+            color: #ffd700;
+        }
+
+        .bookmark-btn:not(.active) {
+            color: #ddd;
+        }
+
+        .card-question {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .card-content {
+            margin-top: 20px;
+        }
+
+        .content-section {
+            display: none;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-top: 15px;
+            line-height: 1.8;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .content-section p {
+            white-space: pre-line;
+            color: #555;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .toggle-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .mode-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .mode-btn.active {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .bookmarked-only-btn {
+            background: rgba(255,215,0,0.2);
+            border: 2px solid #ffd700;
+            color: #f39c12;
+        }
+
+        .bookmarked-only-btn.active {
+            background: #ffd700;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .flashcard-container {
+                padding: 20px;
+            }
+
+            .card-question {
+                font-size: 1.4em;
+            }
+
+            .timer-display {
+                font-size: 1.5em;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .mode-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 은영이의 장신대 합격을 위한 면접 연습기 ✔️</h1>
+            <div class="timer">
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                <div class="timer-controls">
+                    <button onclick="startTimer()">시작</button>
+                    <button onclick="pauseTimer()">일시정지</button>
+                    <button onclick="resetTimer()">초기화</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="mode-controls">
+            <button class="mode-btn active" onclick="setMode('sequential')">📝 번호순으로 문제 풀기</button>
+            <button class="mode-btn" onclick="setMode('random')">🎲 랜덤으로 문제 풀기</button>
+            <button class="mode-btn bookmarked-only-btn" onclick="toggleBookmarkedOnly()">⭐ 북마크한 문제만</button>
+        </div>
+
+        <div class="flashcard-container">
+            <div class="card-header">
+                <span class="card-number" id="cardNumber">1 / 36</span>
+                <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()">☆</button>
+            </div>
+
+            <div class="card-question" id="cardQuestion">
+                문항을 불러오는 중...
+            </div>
+
+            <div class="toggle-buttons">
+                <button class="toggle-btn" onclick="toggleContent('keywords')">💡 핵심 키워드</button>
+                <button class="toggle-btn" onclick="toggleContent('answer')">✍️ 나의 답변</button>
+            </div>
+
+            <div class="card-content">
+                <div class="content-section" id="keywordsSection">
+                    <h3>💡 핵심 키워드</h3>
+                    <p id="keywordsContent"></p>
+                </div>
+                <div class="content-section" id="answerSection">
+                    <h3>✍️ 나의 답변</h3>
+                    <p id="answerContent"></p>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn" onclick="goToFirst()">⏮️ 처음으로</button>
+                <button class="nav-btn" onclick="previousCard()">⬅️ 이전</button>
+                <button class="nav-btn" onclick="nextCard()">다음 ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 플래시카드 데이터
+        const flashcards = [
+            {
+                number: 1,
+                question: "지금까지 경험 가운데 가장 큰 성취감을 맛본 때는 언제인가?",
+                keywords: "성경고사, 경건+학문, 오답정리, 자기주도",
+                answer: "성경고사 준비 때 본교 대학원 문제집을 끝까지 완주했습니다. 매일 아침 30분 묵상 후 범위를 정해 풀이·오답정리를 반복했고, 주말엔 교회 전도사님께 피드백을 받았습니다. 점수보다 '말씀 앞에서 성실히 쌓는 훈련'이 제 내면을 바꾸었습니다. 이 경험으로 신학과 학습에서도 경건+학문을 함께 가져가겠다는 확신을 얻었습니다."
+            },
+            {
+                number: 2,
+                question: "지금까지 경험 가운데 가장 분노하거나 좌절했던 때는 언제인가?",
+                keywords: "가족 반대, 진로·생계, 경청, 신뢰",
+                answer: "아버지께서 제 전공 선택을 반대하실 때 좌절했습니다. 급히 설득하기보다 말씀과 기도로 제 동기를 먼저 점검했고, 아버지의 우려(진로·생계)를 경청했습니다. 이후 일정을 공유하고 성적·활동 계획을 보여드리며 신뢰를 쌓았고, 지금은 응원을 받고 있습니다. 신앙은 설득보다 삶의 신뢰로 증명된다는 것을 배웠습니다."
+            },
+            {
+                number: 3,
+                question: "신학과(기독교교육과)가 무엇을 배우는 과라고 생각합니까?",
+                keywords: "성경, 교육심리, 신앙형성, 현장성",
+                answer: "기독교교육학과는 성경·교육심리·발달이론·교육공학을 바탕으로, 말씀을 연령별로 이해 가능하게 번역해 주는 학문이라 생각합니다. 예배·공과·수련회·프로그램 기획을 통해 신앙형성(신앙지식·경험·실천) 을 설계·평가까지 다루며, 교회·학교·지역 현장에서 교육을 실행하는 역량을 기르는 곳이라고 생각합니다."
+            },
+            {
+                number: 4,
+                question: "어떠한 리더가 되고 싶습니까?",
+                keywords: "섬김의 리더십, 동행, 코칭, 피드백",
+                answer: "명령보다 모범과 동행으로 이끄는 '섬김의 리더'를 지향합니다. 목표를 명확히 공유하고(계획), 팀원의 속도를 맞추며(코칭), 과정과 결과를 함께 점검(피드백)하는 방식으로 공동체를 세우겠습니다."
+            },
+            {
+                number: 5,
+                question: "고등학교 때의 친구들이 나를 어떠한 친구로 기억하고 있다고 생각합니까?",
+                keywords: "공감, 경청, 신뢰, 관계형성",
+                answer: "제 친구들은 저를 눈물이 많고 감정 표현이 솔직한 친구로 기억할 것 같습니다. 친구들이 고민을 털어놓을 때, 저는 끝까지 들어주고 함께 고민하며 도움을 주었습니다. 이런 과정을 통해 다른 사람의 마음을 이해하고 돕는 기쁨을 느꼈습니다. 이러한 성격은 앞으로 기독교교육학과에서 학생들을 지도할 때도 공감과 신뢰를 바탕으로 관계를 형성하는 장점이 될 것이라고 생각합니다."
+            },
+            {
+                number: 6,
+                question: "가장 존경하는 사람이 누구입니까?",
+                keywords: "어머니, 기도, 본보기, 책임",
+                answer: "제가 가장 존경하는 사람은 어머니입니다. 어머니는 하나님을 믿지 않으시는 아버지와 결혼했지만, 혼자서 저와 동생이 깊은 신앙심을 가질 수 있도록 기도하고 이끌어 주셨습니다. 어머니의 기도와 사랑으로 저희가 신앙 안에서 성장하는 모습을 보면서, 믿음으로 어려움을 극복하고 책임을 다하는 삶의 자세를 배웠습니다."
+            },
+            {
+                number: 7,
+                question: "신학과(기독교교육과)를 지원한 동기는 무엇인가?",
+                keywords: "단기선교, 교육적 번역, 소명, 청소년사역",
+                answer: "말레이시아 단기선교에서 언어·문화 장벽 앞에 선 아이들을 보며, '복음의 교육적 번역' 필요성을 절감했습니다. 돌아와 아동·청소년 사역을 도우며, 신앙이 지식이 아닌 관계·습관·실천으로 자리잡게 돕는 교육이 제 소명임을 확신했습니다. 그래서 기독교교육을 선택했습니다."
+            },
+            {
+                number: 8,
+                question: "학과의 선택이 자신의 미래에 어떤 결과를 준다고 생각하는가?",
+                keywords: "신앙+교육, 지도방법, 현장 적용, 성장",
+                answer: "기독교교육학과에서 배우는 경험과 지식은 제 미래를 신앙과 교육이 결합된 전문적인 길로 이끌 것이라고 생각합니다. 성경과 교육 이론, 실제 지도 방법을 배우면서 학생들이 신앙 안에서 성장하도록 돕는 능력을 갖출 수 있습니다."
+            },
+            {
+                number: 9,
+                question: "장래의 비전이나 목표는 무엇인가?",
+                keywords: "단기·중기·장기, 커리큘럼, 가정연계, 변화",
+                answer: "단기: 아동·청소년부 교육자 양성 과목을 충실히 이수, 주일학교 커리큘럼 보조 설계. 중기: 교회·지역 연계 '방과후 성경·예술 융합 프로그램' 운영. 장기: 가정연계 신앙교육 자료(주중 가정예배 키트) 개발·보급. 삶의 변화라는 교육의 열매를 보겠습니다."
+            },
+            {
+                number: 10,
+                question: "신학대학생과 일반대학생의 생활에 어떤 차이가 있다고 생각하는가? 있다면 무엇인가?",
+                keywords: "경건, 책임감, 적용, 일치",
+                answer: "신학대학생과 일반대학생의 가장 큰 차이는 마음가짐과 신앙적 책임감이라고 생각합니다. 일반 대학생은 학문과 진로 준비에 초점을 둔다면, 신학대생은 지식을 경건과 공동체 섬김으로 검증받아야 합니다."
+            },
+            {
+                number: 11,
+                question: "자신의 성품에서 장・단점은 무엇인가?",
+                keywords: "경청, 공감, 자기개선, 신중함+결단",
+                answer: "장점은 경청과 공감, 협력입니다. 단점은 새로운 상황에서 주저하는 점인데, 모의수업·공개 피드백을 자주 받아 노출 빈도를 높였습니다. 결과적으로 발표·인도 역할이 늘었고, '신중함+결단'의 균형을 배우고 있습니다."
+            },
+            {
+                number: 12,
+                question: "학교에 입학한다면 가장 하고 싶은 것이 무엇인가?",
+                keywords: "사경회, 성찰, 공동체, 영향력",
+                answer: "학교에 입학하면 가장 하고 싶은 것은 사경회 참여입니다. 사경회는 비슷한 신앙과 꿈을 가진 분들과 함께 하나님과의 관계를 되돌아보고, 신앙을 깊이 성찰할 수 있는 시간이라고 생각합니다."
+            },
+            {
+                number: 13,
+                question: "남이 어려움을 겪는 것을 보고 도움을 준 경험이 있는가?",
+                keywords: "워십 코칭, 분절·반복, 자신감, 섬김",
+                answer: "크리스마스 전야제에 워십팀장을 맡아 동작이 어려운 팀원을 분절·반복·메타 피드백으로 코칭했습니다. 무대 후 팀원이 '할 수 있다'는 자신감을 회복했고, 섬김의 리더십이 공동체를 세운다는 걸 체감했습니다."
+            },
+            {
+                number: 14,
+                question: "자신의 신앙을 위한 경건훈련은 어떻게 하고 있는가?",
+                keywords: "말씀, 기도, 봉사, 습관",
+                answer: "매주 수요일, 금요일 저녁집회에 참석하며 말씀과 기도에 힘쓰고 있습니다. 아동부 율동 교사와 청소년부 찬양팀 워십팀장으로 봉사하며 아이들과 청소년들이 신앙 안에서 성장하도록 돕고 있습니다."
+            },
+            {
+                number: 15,
+                question: "예수님은 자신에게 누구입니까?",
+                keywords: "주와 구주, 선택의 기준, 겸손, 섬김",
+                answer: "예수님은 제 삶의 주(主)요 구주이십니다. 약함 속에서 은혜로 일으키시고, 제 선택의 기준이 되십니다. 그 사랑을 본받아 겸손·섬김으로 이웃을 대하고자 합니다."
+            },
+            {
+                number: 16,
+                question: "지난 한 주 하나님과의 관계는 어땠습니까?",
+                keywords: "점검, 회복, 꾸준함, 교제",
+                answer: "지난 한 주 하나님과의 관계는 기도하며 승리하려 노력했지만, 부족함과 죄를 지은 부분도 있었습니다. 그럼에도 매일 말씀을 묵상하며 하나님과의 관계를 회복하려 노력했습니다."
+            },
+            {
+                number: 17,
+                question: "언제 어떻게 예수님을 영접했습니까?",
+                keywords: "수련회, 결단, 실천, 나눔",
+                answer: "모태신앙으로 자랐지만, 19살 겨울 수련회에서 기도하며 예수님을 영접했습니다. 그때 제 삶을 맡기고 믿음 안에서 살아가겠다는 결단을 했습니다."
+            },
+            {
+                number: 18,
+                question: "성경을 얼마나 읽습니까?",
+                keywords: "성경 읽기, 묵상, 점검, 습관",
+                answer: "성경고사를 준비하면서 본격적으로 성경을 읽기 시작했습니다. 매일 일정량을 정해 묵상하고 오답을 정리했습니다."
+            },
+            {
+                number: 19,
+                question: "신앙생활에 가장 중요한 것은 무엇이라고 생각하는가?",
+                keywords: "믿음, 절제, 선택, 동행",
+                answer: "신앙생활에서 가장 중요한 것은 믿음과 절제라고 생각합니다. 믿음은 어떤 상황에서도 하나님을 신뢰하게 하고, 절제는 유혹 속에서도 올바른 선택을 하게 합니다."
+            },
+            {
+                number: 20,
+                question: "신앙생활의 성장을 위해 필요한 훈련이 있다면 무엇인가?",
+                keywords: "기도, 감사, 습관, 성숙",
+                answer: "신앙생활의 성장을 위해 필요한 훈련은 작은 일에도 기도하고 감사하는 습관이라고 생각합니다."
+            },
+            {
+                number: 21,
+                question: "전도를 해 본적이 있는가?",
+                keywords: "전도, 가족, 본보기, 실천",
+                answer: "직접 전도를 해본 경험은 아직 없지만, 앞으로 꼭 실천하고 싶습니다. 특히 하나님을 믿지 않으시는 아버지를 전도하고 싶습니다."
+            },
+            {
+                number: 22,
+                question: "교회생활에서 특별히 활동한 내용이 있는가?",
+                keywords: "집회, 율동 교사, 워십팀장, 단기선교",
+                answer: "교회에서 다양한 역할을 맡으며 신앙생활을 실천하고 있습니다. 수요·금요 집회 참석, 율동 교사, 찬양팀 워십팀장, 단기선교 준비 등입니다."
+            },
+            {
+                number: 23,
+                question: "공동체 생활을 위해서 필요한 것이 있다면?",
+                keywords: "배려, 양보, 존중, 협력",
+                answer: "공동체 생활에서 가장 중요한 것은 배려와 양보라고 생각합니다. 서로의 입장을 존중하고 때로는 양보할 때 건강한 공동체가 만들어집니다."
+            },
+            {
+                number: 24,
+                question: "살아가는데 어려운 일을 만났을 때 그것을 해결하는 방식이 있다면?",
+                keywords: "기도, 평안, 선택, 성장",
+                answer: "어려운 일을 만났을 때 저는 먼저 기도합니다. 기도를 통해 마음을 다스리고 올바른 선택을 할 힘을 얻습니다."
+            },
+            {
+                number: 25,
+                question: "교회지도자(목회자, 교사 등)에게 가장 필요한 자질은 무엇이라고 생각하는가?",
+                keywords: "섬김, 공감, 모범, 본",
+                answer: "교회 지도자에게 가장 필요한 자질은 섬김과 공감, 그리고 모범이라고 생각합니다."
+            },
+            {
+                number: 26,
+                question: "한국교회의 가장 심각한 문제는 무엇이라고 생각하는가? 해결방안은?",
+                keywords: "세속화, 신뢰, 세대통합, 연계",
+                answer: "문제는 세속화·신뢰 저하·세대 단절입니다. 해결책은 말씀 회복, 세대 통합 교육, 지역 봉사입니다."
+            },
+            {
+                number: 27,
+                question: "최근 우리 사회에 일어난 일 중 가장 자신에게 큰 영향을 미친 일은? 그 이유는?",
+                keywords: "난민, 교육권, 존엄, 배려",
+                answer: "난민 아동·청소년의 교육권 문제를 보며 신앙과 교육이 존엄 회복에 기여해야 함을 배웠습니다."
+            },
+            {
+                number: 28,
+                question: "어떤 일을 할 때가 가장 행복합니까? 그 이유는 무엇입니까?",
+                keywords: "몸찬양, 협력, 예술교육, 기쁨",
+                answer: "몸찬양으로 하나님을 섬길 때 가장 행복합니다. 찬양과 몸짓으로 신앙을 표현하며 공동체와 하나 됨을 느낍니다."
+            },
+            {
+                number: 29,
+                question: "올해 읽은 책이나 영화 중 가장 감명 깊었던 것은 무엇이며, 그 이유는?",
+                keywords: "킹 오브 킹스, 사랑·희생·섬김, 토론, 변화",
+                answer: "'킹 오브 킹스'를 통해 예수님의 사랑·희생·섬김을 다시 보았습니다. 공과시간에 영화 장면과 말씀을 연결해 토론을 이끌었습니다."
+            },
+            {
+                number: 30,
+                question: "한국교회가 한국 사회를 위해 가장 시급하게 해야할 일이 있다면 무엇일까요?",
+                keywords: "약자 돌봄, 실천, 사회문제, 사랑",
+                answer: "한국 교회가 시급히 해야 할 일은 사회적 약자와 소외된 사람들을 돕는 실질적 봉사입니다."
+            },
+            {
+                number: 31,
+                question: "자신의 삶에 영향을 준 인물이나 책이 있다면 무엇인가?",
+                keywords: "전도사님, 멘토링, 소명, 진로",
+                answer: "제 삶에 큰 영향을 준 인물은 저에게 꿈을 찾도록 도와주신 전도사님입니다."
+            },
+            {
+                number: 32,
+                question: "고등학교 생활을 한마디로 정리한다면 어떻게 표현할 수 있을까?",
+                keywords: "배움, 성장, 책임감, 배려",
+                answer: "고등학교 생활은 '배움과 성장의 시간'이었습니다. 학업, 신앙, 관계 모두에서 책임감과 섬김을 배웠습니다."
+            },
+            {
+                number: 33,
+                question: "졸업 후 진로에 대한 계획은 어떤 것이 있는가?",
+                keywords: "기독교 교육자, 신앙성장, 가정연계, 공동체",
+                answer: "졸업 후 기독교 교육자로서 아동과 청소년을 가르치고 지도하고 싶습니다."
+            },
+            {
+                number: 34,
+                question: "선택한 전공을 공부하기 위해 본인 스스로 갖추었다고 생각하는 것이 있는가?",
+                keywords: "신앙 기반, 봉사 경험, 소통, 자기주도",
+                answer: "전공 공부를 위한 준비로 신앙적 기반, 봉사 경험, 소통 능력, 자기주도 학습력을 갖추었습니다."
+            },
+            {
+                number: 35,
+                question: "안티 기독교 세력에 대하여 기독교인으로서 어떤 답변을 할 수 있는가?",
+                keywords: "온유한 변증, 삶의 일치, 섬김, 신뢰",
+                answer: "논쟁보다 온유한 변증과 삶의 일치가 답이라고 봅니다. 공동체 섬김과 약자 돌봄으로 신뢰를 쌓겠습니다."
+            },
+            {
+                number: 36,
+                question: "자신이 교육부 장관이 된다면 입시정책을 어떻게 바꾸겠는가?",
+                keywords: "전인적 성장, 다양성 평가, 봉사, 공동체",
+                answer: "제가 교육부 장관이 된다면, 성적 중심의 입시정책을 바꾸어 학생들의 전인적 성장을 지원하고 싶습니다. 봉사, 공동체 활동, 신앙적 체험을 평가에 반영하겠습니다."
+            }
+        ];
+
+        let currentIndex = 0;
+        let currentMode = 'sequential'; // 'sequential' or 'random'
+        let randomOrder = [];
+        let bookmarks = new Set();
+        let showBookmarkedOnly = false;
+        let filteredCards = [];
+
+        // 타이머 관련
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let timerRunning = false;
+
+        // 초기화
+        function init() {
+            loadBookmarks();
+            updateFilteredCards();
+            randomOrder = shuffleArray([...Array(flashcards.length).keys()]);
+            displayCard();
+        }
+
+        // 필터링된 카드 업데이트
+        function updateFilteredCards() {
+            if (showBookmarkedOnly) {
+                filteredCards = flashcards.filter((_, index) => bookmarks.has(index));
+            } else {
+                filteredCards = flashcards;
+            }
+        }
+
+        // 카드 표시
+        function displayCard() {
+            updateFilteredCards();
+            
+            if (filteredCards.length === 0) {
+                document.getElementById('cardQuestion').textContent = '북마크한 문제가 없습니다.';
+                document.getElementById('cardNumber').textContent = '0 / 0';
+                document.getElementById('keywordsContent').textContent = '';
+                document.getElementById('answerContent').textContent = '';
+                return;
+            }
+
+            let card;
+            if (currentMode === 'random') {
+                const randomIndex = randomOrder[currentIndex % randomOrder.length];
+                card = filteredCards.find(c => c.number - 1 === randomIndex) || filteredCards[0];
+            } else {
+                card = filteredCards[currentIndex];
+            }
+
+            const actualIndex = flashcards.indexOf(card);
+            
+            document.getElementById('cardNumber').textContent = `${currentIndex + 1} / ${filteredCards.length}`;
+            document.getElementById('cardQuestion').textContent = card.question;
+            document.getElementById('keywordsContent').textContent = card.keywords;
+            document.getElementById('answerContent').textContent = card.answer;
+
+            // 북마크 버튼 상태 업데이트
+            const bookmarkBtn = document.getElementById('bookmarkBtn');
+            if (bookmarks.has(actualIndex)) {
+                bookmarkBtn.textContent = '★';
+                bookmarkBtn.classList.add('active');
+            } else {
+                bookmarkBtn.textContent = '☆';
+                bookmarkBtn.classList.remove('active');
+            }
+
+            // 콘텐츠 섹션 숨기기
+            hideAllContent();
+        }
+
+        // 모든 콘텐츠 숨기기
+        function hideAllContent() {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+
+        // 콘텐츠 토글
+        function toggleContent(type) {
+            const section = document.getElementById(type === 'keywords' ? 'keywordsSection' : 'answerSection');
+            const btn = event.target;
+
+            if (section.classList.contains('active')) {
+                section.classList.remove('active');
+                btn.classList.remove('active');
+            } else {
+                hideAllContent();
+                section.classList.add('active');
+                btn.classList.add('active');
+            }
+        }
+
+        // 북마크 토글
+        function toggleBookmark() {
+            if (filteredCards.length === 0) return;
+
+            const card = filteredCards[currentIndex];
+            const actualIndex = flashcards.indexOf(card);
+
+            if (bookmarks.has(actualIndex)) {
+                bookmarks.delete(actualIndex);
+            } else {
+                bookmarks.add(actualIndex);
+            }
+
+            saveBookmarks();
+            displayCard();
+        }
+
+        // 북마크 저장
+        function saveBookmarks() {
+            localStorage.setItem('flashcardBookmarks', JSON.stringify([...bookmarks]));
+        }
+
+        // 북마크 불러오기
+        function loadBookmarks() {
+            const saved = localStorage.getItem('flashcardBookmarks');
+            if (saved) {
+                bookmarks = new Set(JSON.parse(saved));
+            }
+        }
+
+        // 모드 설정
+        function setMode(mode) {
+            currentMode = mode;
+            currentIndex = 0;
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                if (!btn.classList.contains('bookmarked-only-btn')) {
+                    btn.classList.remove('active');
+                }
+            });
+
+            if (mode === 'random') {
+                randomOrder = shuffleArray([...Array(flashcards.length).keys()]);
+                event.target.classList.add('active');
+            } else {
+                event.target.classList.add('active');
+            }
+
+            displayCard();
+        }
+
+        // 북마크만 보기 토글
+        function toggleBookmarkedOnly() {
+            showBookmarkedOnly = !showBookmarkedOnly;
+            currentIndex = 0;
+
+            const btn = event.target;
+            if (showBookmarkedOnly) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+
+            displayCard();
+        }
+
+        // 배열 섞기
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // 네비게이션
+        function nextCard() {
+            if (filteredCards.length === 0) return;
+            currentIndex = (currentIndex + 1) % filteredCards.length;
+            displayCard();
+        }
+
+        function previousCard() {
+            if (filteredCards.length === 0) return;
+            currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+            displayCard();
+        }
+
+        function goToFirst() {
+            currentIndex = 0;
+            displayCard();
+        }
+
+        // 타이머 기능
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            if (!timerRunning) {
+                timerRunning = true;
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 0;
+            updateTimerDisplay();
+        }
+
+        // 키보드 단축키
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextCard();
+            if (e.key === 'ArrowLeft') previousCard();
+            if (e.key === 'Home') goToFirst();
+            if (e.key === 'b' || e.key === 'B') toggleBookmark();
+        });
+
+        // 초기화 실행
+        init();
+    </script>
+</body>
+</html>
